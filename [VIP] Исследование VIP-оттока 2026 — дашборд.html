@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[VIP] Исследование VIP-оттока 2026 — дашборд</title>
+<meta name="claude:search" content="Интерактивный дашборд к исследованию оттока VIP-игроков: топ болей по обращениям в поддержку, трекинг статусов депозитов и выводов, правила бонусов и кэшбэка, условия VIP-сервиса. Четыре вкладки с крупными цифрами, горизонтальными барами и переключателем стран на тёмно-синем фоне.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a1540;--panel:#111e52;--line:#22306b;--ink:#ffffff;--mute:#9fb0e0;--dim:#6f80b8;--blue:#3d7bff;--blue2:#7fa8ff;--yellow:#ffc83d;--purple:#a07bff;--green:#33e08f;--grey:#8b97c2;--red:#ff6b7a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+h1,h2,h3{margin:0;line-height:1.1}
+.src{font-size:13px;color:var(--dim);margin-top:14px;line-height:1.45}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:28px 0 0}
+.eyebrow{color:var(--mute);font-size:14px;font-weight:500}
+header h1{font-size:clamp(28px,4.4vw,46px);font-weight:800;margin-top:6px;letter-spacing:-.01em}
+.bar-top{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px 0 12px;margin-top:18px;border-bottom:1px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+nav.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+nav.tabs a{flex:none;color:var(--mute);text-decoration:none;font-weight:600;font-size:15px;padding:11px 14px;border-radius:10px;min-height:44px;display:flex;align-items:center}
+nav.tabs a:hover{color:#fff;background:var(--panel)}
+nav.tabs a[aria-current=page]{color:#fff;background:var(--panel);box-shadow:inset 0 -3px 0 var(--green)}
+.seg{display:flex;flex-wrap:wrap;gap:4px;background:var(--panel);padding:4px;border-radius:12px}
+.seg button{font:inherit;font-size:14px;font-weight:600;color:var(--mute);background:none;border:0;border-radius:9px;padding:0 12px;min-height:40px;cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;color:var(--bg)}
+.seg button:focus-visible,nav.tabs a:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.seglbl{font-size:13px;color:var(--dim);margin-right:6px}
+</style>
+<header>
+  <div class="wrap">
+    <div class="eyebrow">1win · VIP-департамент · дашборд к презентации</div>
+    <h1>[VIP] Исследование VIP-оттока 2026</h1>
+  </div>
+  <div class="bar-top">
+    <div class="wrap row">
+      <nav class="tabs" aria-label="Разделы">
+        <a href="#top" data-t="top">Топ болей</a>
+        <a href="#tracking" data-t="tracking">Трекинг транзакций</a>
+        <a href="#bonuses" data-t="bonuses">Бонусы и кэшбэк</a>
+        <a href="#vip" data-t="vip">VIP-сервис</a>
+      </nav>
+      <div style="display:flex;align-items:center;flex-wrap:wrap"><span class="seglbl">Саппорт:</span><div class="seg" id="cty" role="group" aria-label="Страна для данных саппорта"></div></div>
+    </div>
+  </div>
+</header>
+
+<style>
+main{padding:36px 20px 60px}
+.tab[hidden]{display:none}
+.tab h2{font-size:clamp(26px,3.6vw,40px);font-weight:800;letter-spacing:-.01em;max-width:30ch}
+.lead{color:var(--mute);font-size:17px;margin:10px 0 0;max-width:70ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:28px 32px;margin:30px 0 40px}
+.kpi .v{font-size:clamp(40px,5.6vw,64px);font-weight:800;line-height:1;letter-spacing:-.02em}
+.kpi .l{font-size:15px;color:#dfe6ff;margin-top:10px;max-width:32ch}
+.kpi .s{font-size:13px;color:var(--dim);margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:20px}
+.card{background:var(--panel);border-radius:16px;padding:22px 22px 18px}
+.card h3{font-size:19px;font-weight:700}
+.card .sub{font-size:14px;color:var(--mute);margin-top:4px}
+.bars{margin-top:18px;display:grid;gap:12px}
+.br .t{display:flex;justify-content:space-between;gap:12px;font-size:15px}
+.br .t b{font-weight:700;white-space:nowrap}
+.br .t span.n{color:var(--dim);font-weight:500;font-size:13px;margin-left:6px}
+.br .tr{height:12px;border-radius:6px;background:rgba(255,255,255,.06);margin-top:6px;overflow:hidden}
+.br .f{height:100%;border-radius:6px;transition:width .35s ease}
+.br.hl .t{color:#fff}.br.dimmed{opacity:.55}
+.warn{font-size:13px;color:var(--yellow);margin-top:10px}
+.mini{display:flex;flex-wrap:wrap;gap:4px;margin-top:14px}
+.mini button{font:inherit;font-size:13px;font-weight:600;color:var(--mute);background:rgba(255,255,255,.06);border:0;border-radius:8px;padding:0 10px;min-height:36px;cursor:pointer}
+.mini button[aria-pressed=true]{background:#fff;color:var(--bg)}
+.callout{background:linear-gradient(90deg,rgba(160,123,255,.22),rgba(160,123,255,.04));border-radius:16px;padding:22px;margin-bottom:20px;display:flex;flex-wrap:wrap;gap:16px 34px;align-items:center}
+.callout .big{font-size:clamp(44px,6vw,72px);font-weight:800;line-height:1;color:var(--green)}
+.callout p{margin:0;font-size:17px;max-width:56ch}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:14px;margin-top:16px}
+.pair>div{background:rgba(255,255,255,.04);border-radius:12px;padding:14px}
+.pair .c{font-size:13px;color:var(--mute)}
+.pair .a{font-size:28px;font-weight:800;margin-top:2px}
+.pair .b{font-size:13px;color:var(--dim)}
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}
+th,td{text-align:right;padding:10px 6px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--mute);font-weight:600;font-size:13px}
+</style>
+<main class="wrap" id="app"></main>
+
+<script>
+{
+const D={"share": {"Депозит": {"ALL": [383446, 1040233, 36.86], "RU": [174375, 455438, 38.29], "IN": [147250, 415433, 35.44], "BR": [9278, 61780, 15.02], "KR": [28833, 55129, 52.3], "AR": [23710, 52453, 45.2]}, "Вывод": {"ALL": [196926, 1040233, 18.93], "RU": [76420, 455438, 16.78], "IN": [83122, 415433, 20.01], "BR": [18177, 61780, 29.42], "KR": [13275, 55129, 24.08], "AR": [5932, 52453, 11.31]}, "Бонусы и Акции": {"ALL": [107066, 1040233, 10.29], "RU": [55757, 455438, 12.24], "IN": [37232, 415433, 8.96], "BR": [7890, 61780, 12.77], "KR": [2988, 55129, 5.42], "AR": [3199, 52453, 6.1]}, "VIP": {"ALL": [90905, 1040233, 8.74], "RU": [48128, 455438, 10.57], "IN": [34004, 415433, 8.19], "BR": [4891, 61780, 7.92], "KR": [863, 55129, 1.57], "AR": [3019, 52453, 5.76]}, "Сайт и ЛК": {"ALL": [40805, 1040233, 3.92], "RU": [21650, 455438, 4.75], "IN": [12658, 415433, 3.05], "BR": [4026, 61780, 6.52], "KR": [1232, 55129, 2.23], "AR": [1239, 52453, 2.36]}, "Повторное обращение по заявке (просит статус заявки)": {"ALL": [86134, 1040233, 8.28], "RU": [50397, 455438, 11.07], "IN": [26286, 415433, 6.33], "BR": [2743, 61780, 4.44], "KR": [4101, 55129, 7.44], "AR": [2607, 52453, 4.97]}}, "churn": {"Все категории": {"ALL": [49530, 935144, 5.3], "RU": [24662, 410352, 6.01], "IN": [16827, 374712, 4.49], "BR": [4006, 54305, 7.38], "KR": [1728, 48371, 3.57], "AR": [2307, 47404, 4.87]}, "Депозит": {"ALL": [9964, 349864, 2.85], "RU": [4546, 159403, 2.85], "IN": [3635, 135093, 2.69], "BR": [484, 7981, 6.06], "KR": [622, 26033, 2.39], "AR": [677, 21354, 3.17]}, "Вывод": {"ALL": [6446, 172540, 3.74], "RU": [2937, 67124, 4.38], "IN": [2352, 73506, 3.2], "BR": [592, 15753, 3.76], "KR": [443, 10916, 4.06], "AR": [122, 5241, 2.33]}, "Бонусы и Акции": {"ALL": [8413, 96647, 8.7], "RU": [5003, 50508, 9.91], "IN": [2637, 33539, 7.86], "BR": [406, 6943, 5.85], "KR": [156, 2699, 5.78], "AR": [211, 2958, 7.13]}, "VIP": {"ALL": [11413, 81831, 13.95], "RU": [7639, 43545, 17.54], "IN": [2459, 30543, 8.05], "BR": [758, 4327, 17.52], "KR": [89, 760, 11.71], "AR": [468, 2656, 17.62]}, "Сайт и ЛК": {"ALL": [5221, 36380, 14.35], "RU": [2573, 19222, 13.39], "IN": [1571, 11437, 13.74], "BR": [697, 3531, 19.74], "KR": [185, 1077, 17.18], "AR": [195, 1113, 17.52]}}, "contact": {"ALL": [95583, 150025, 63.71], "RU": [50995, 79473, 64.17], "IN": [28003, 40260, 69.56], "BR": [8989, 18196, 49.4], "KR": [3567, 4823, 73.96], "AR": [4029, 7273, 55.4]}, "inside": {"Депозит": {"ALL": {"n": 1948, "rows": [["Деньги не поступили / не зачислен", 707], ["Статус и дозапрос по заявке", 790], ["Как пополнить и общие вопросы", 326], ["Зачислен на аккаунт", 87], ["Прочее", 70]]}, "RU": {"n": 390, "rows": [["Деньги не поступили / не зачислен", 163], ["Статус и дозапрос по заявке", 135], ["Как пополнить и общие вопросы", 55], ["Зачислен на аккаунт", 25], ["Прочее", 20]]}, "IN": {"n": 366, "rows": [["Деньги не поступили / не зачислен", 147], ["Статус и дозапрос по заявке", 108], ["Как пополнить и общие вопросы", 87], ["Зачислен на аккаунт", 15], ["Прочее", 11]]}, "BR": {"n": 162, "rows": [["Деньги не поступили / не зачислен", 70], ["Статус и дозапрос по заявке", 51], ["Как пополнить и общие вопросы", 31], ["Зачислен на аккаунт", 4], ["Прочее", 8]]}, "KR": {"n": 528, "rows": [["Деньги не поступили / не зачислен", 272], ["Статус и дозапрос по заявке", 152], ["Как пополнить и общие вопросы", 64], ["Зачислен на аккаунт", 34], ["Прочее", 13]]}, "AR": {"n": 502, "rows": [["Деньги не поступили / не зачислен", 55], ["Статус и дозапрос по заявке", 344], ["Как пополнить и общие вопросы", 89], ["Зачислен на аккаунт", 9], ["Прочее", 18]]}}, "Вывод": {"ALL": {"n": 1114, "rows": [["Ждёт обработки / спрашивает повторно", 538], ["Сроки и общая информация", 334], ["Отменён вывод", 57], ["Дозапрос по заявке (Вывод)", 41], ["Прочее", 163]]}, "RU": {"n": 180, "rows": [["Ждёт обработки / спрашивает повторно", 107], ["Сроки и общая информация", 48], ["Отменён вывод", 7], ["Дозапрос по заявке (Вывод)", 8], ["Прочее", 17]]}, "IN": {"n": 224, "rows": [["Ждёт обработки / спрашивает повторно", 130], ["Сроки и общая информация", 59], ["Отменён вывод", 7], ["Дозапрос по заявке (Вывод)", 9], ["Прочее", 20]]}, "BR": {"n": 320, "rows": [["Ждёт обработки / спрашивает повторно", 129], ["Сроки и общая информация", 108], ["Отменён вывод", 24], ["Дозапрос по заявке (Вывод)", 13], ["Прочее", 52]]}, "KR": {"n": 260, "rows": [["Ждёт обработки / спрашивает повторно", 114], ["Сроки и общая информация", 74], ["Отменён вывод", 16], ["Дозапрос по заявке (Вывод)", 2], ["Прочее", 55]]}, "AR": {"n": 130, "rows": [["Ждёт обработки / спрашивает повторно", 58], ["Сроки и общая информация", 45], ["Отменён вывод", 3], ["Дозапрос по заявке (Вывод)", 9], ["Прочее", 19]]}}, "Бонусы и Акции": {"ALL": {"n": 514, "rows": [["Кэшбэк", 106], ["Фриспины, фрибеты, ваучеры", 105], ["Акции и общая информация", 195], ["Просит бонус", 25], ["Отыгрыш бонуса", 22], ["1win Points", 23], ["Прочее", 64]]}, "RU": {"n": 128, "rows": [["Кэшбэк", 27], ["Фриспины, фрибеты, ваучеры", 21], ["Акции и общая информация", 46], ["Просит бонус", 15], ["Отыгрыш бонуса", 4], ["1win Points", 6], ["Прочее", 22]]}, "IN": {"n": 108, "rows": [["Кэшбэк", 15], ["Фриспины, фрибеты, ваучеры", 29], ["Акции и общая информация", 39], ["Просит бонус", 5], ["Отыгрыш бонуса", 7], ["1win Points", 1], ["Прочее", 17]]}, "BR": {"n": 142, "rows": [["Кэшбэк", 21], ["Фриспины, фрибеты, ваучеры", 31], ["Акции и общая информация", 60], ["Просит бонус", 1], ["Отыгрыш бонуса", 7], ["1win Points", 13], ["Прочее", 10]]}, "KR": {"n": 60, "rows": [["Кэшбэк", 18], ["Фриспины, фрибеты, ваучеры", 13], ["Акции и общая информация", 20], ["Просит бонус", 1], ["Отыгрыш бонуса", 3], ["1win Points", 3], ["Прочее", 6]]}, "AR": {"n": 76, "rows": [["Кэшбэк", 25], ["Фриспины, фрибеты, ваучеры", 11], ["Акции и общая информация", 30], ["Просит бонус", 3], ["Отыгрыш бонуса", 1], ["1win Points", 0], ["Прочее", 9]]}}, "VIP": {"ALL": {"n": 388, "rows": [["Просит бонус", 205], ["Закрытие аккаунта", 84], ["Связь с менеджером", 70], ["Бонус на ДР и программа лояльности", 23], ["Прочее", 23]]}, "RU": {"n": 112, "rows": [["Просит бонус", 70], ["Закрытие аккаунта", 21], ["Связь с менеджером", 7], ["Бонус на ДР и программа лояльности", 17], ["Прочее", 8]]}, "IN": {"n": 100, "rows": [["Просит бонус", 69], ["Закрытие аккаунта", 6], ["Связь с менеджером", 22], ["Бонус на ДР и программа лояльности", 2], ["Прочее", 5]]}, "BR": {"n": 86, "rows": [["Просит бонус", 33], ["Закрытие аккаунта", 33], ["Связь с менеджером", 18], ["Бонус на ДР и программа лояльности", 3], ["Прочее", 1]]}, "KR": {"n": 18, "rows": [["Просит бонус", 3], ["Закрытие аккаунта", 4], ["Связь с менеджером", 5], ["Бонус на ДР и программа лояльности", 0], ["Прочее", 6]]}, "AR": {"n": 72, "rows": [["Просит бонус", 30], ["Закрытие аккаунта", 20], ["Связь с менеджером", 18], ["Бонус на ДР и программа лояльности", 1], ["Прочее", 3]]}}}, "vipRank": {"ALL": 4, "RU": 5, "IN": 5, "BR": 5, "KR": 8, "AR": 7}};
+const CT=['ALL','RU','IN','BR','KR','AR'];
+const CN={ALL:'Все 5 стран',RU:'RU',IN:'IN',BR:'BR',KR:'KR',AR:'AR'};
+const CF={ALL:'Все страны',RU:'Россия (RU)',IN:'Индия (IN)',BR:'Бразилия (BR)',KR:'Корея (KR)',AR:'Аргентина (AR)'};
+const COL={blue:'var(--blue)',blue2:'var(--blue2)',yellow:'var(--yellow)',purple:'var(--purple)',green:'var(--green)',grey:'var(--grey)'};
+const TABS=['top','tracking','bonuses','vip'];
+let C='ALL',T='top';
+try{const s=localStorage.getItem('vipdash-c');if(CT.includes(s))C=s}catch(e){}
+
+const p=(v,d=2)=>v==null?'—':(+v).toFixed(d).replace('.',',')+'%';
+const n0=v=>Math.round(v).toLocaleString('ru-RU').replace(/ /g,' ');
+const pct=(a,b)=>b?100*a/b:0;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sh=(k,c=C)=>D.share[k][c];const ch=(k,c=C)=>D.churn[k][c];
+
+function bars(rows,opt={}){
+  const mx=opt.max||Math.max(...rows.map(r=>r.v||0),1);
+  return '<div class="bars">'+rows.map(r=>`<div class="br${r.hl?' hl':''}${r.dim?' dimmed':''}"><div class="t"><span>${esc(r.l)}</span><b>${r.v==null?'—':r.txt||p(r.v,opt.d??2)}${r.n?`<span class="n">${esc(r.n)}</span>`:''}</b></div><div class="tr"><div class="f" style="width:${r.v==null?0:Math.max(0.6,100*r.v/mx)}%;background:${COL[r.c]||r.c}"></div></div></div>`).join('')+'</div>';
+}
+const src=t=>`<div class="src">${t}</div>`;
+const SRC_M=(metric,c=C)=>`Источник: CDPAN-7389, лист «Метрики», метрика «${metric}»; Группа гео = Группа 1, Сегмент = VIP, страна = ${CF[c]}; все чаты 25.08–25.11.2026`;
+const SRC_S=(cat,n,c=C)=>`Выборка 5 000 VIP-чатов, по 1 000 на страну. Лист «VIP (Tier 1, 2)», Группа гео = Группа 1, Категория (оператор) содержит «${cat}»${c==='ALL'?'':', страна = '+c}; n = ${n0(n)} чатов категории. Доля = чаты с подкатегорией / чаты категории; чат с несколькими подкатегориями считается в каждой группе.`;
+const kpi=(v,l,s,c)=>`<div class="kpi"><div class="v" style="color:${COL[c]||'#fff'}">${v}</div><div class="l">${l}</div>${s?`<div class="s">${s}</div>`:''}</div>`;
+
+function inside(cat,color){
+  const d=D.inside[cat][C];
+  const rows=d.rows.map(([l,k])=>({l,v:pct(k,d.n),n:n0(k),c:l==='Прочее'?'grey':color}));
+  return bars(rows,{d:1,max:100})+(d.n<50?`<div class="warn">В выборке по ${C} всего ${d.n} чатов этой категории — доли неустойчивы.</div>`:'')+src(SRC_S(cat,d.n));
+}
+function byCountry(k,color){
+  const rows=CT.filter(c=>c!=='ALL').map(c=>({l:CF[c],v:sh(k,c)[2],n:n0(sh(k,c)[0])+' из '+n0(sh(k,c)[1]),c:color,hl:c===C,dim:C!=='ALL'&&c!==C}));
+  rows.unshift({l:'Все 5 стран',v:sh(k,'ALL')[2],n:n0(sh(k,'ALL')[0])+' из '+n0(sh(k,'ALL')[1]),c:'green',dim:C!=='ALL'});
+  return bars(rows);
+}
+function churnPair(k,col){
+  return CT.map(c=>{const a=ch(k,c),b=ch('Все категории',c);return `<div style="${C!=='ALL'&&c!==C&&c!=='ALL'?'opacity:.5':''}"><div class="c">${CN[c]}</div><div class="a" style="color:${COL[col]}">${p(a[2])}</div><div class="b">все категории — ${p(b[2])} · ×${(a[2]/b[2]).toFixed(1).replace('.',',')}</div></div>`}).join('');
+}
+
+const R={
+top(){
+  const cats=[['Депозит','Проблемы с депозитами','blue'],['Вывод','Проблемы с выводами','blue'],['Бонусы и Акции','Бонусы и Акции','yellow'],['VIP','VIP','purple'],['Сайт и ЛК','Сайт и ЛК','grey']];
+  const all=sh('Депозит')[1], top=cats.map(x=>({k:x[0],v:sh(x[0])[2]})).sort((a,b)=>b.v-a.v)[0];
+  const ct=D.contact[C];
+  return `<h2>Топ болей VIP по данным саппорта</h2>
+  <p class="lead">Депозиты и выводы — больше половины обращений VIP в поддержку.</p>
+  <div class="kpis">
+   ${kpi(all>=1e6?(all/1e6).toFixed(2).replace('.',',')+' млн':n0(all),'чатов VIP в поддержке за 25.08–25.11.2026',CF[C])}
+   ${kpi(p(top.v),'чатов — '+(top.k==='Депозит'?'проблемы с депозитами':top.k==='Вывод'?'проблемы с выводами':top.k)+', тема №1',CF[C],'blue')}
+   ${kpi(p(ct[2]),'активных VIP хотя бы раз писали в поддержку',n0(ct[0])+' из '+n0(ct[1])+' · '+CF[C],'green')}
+  </div>
+  <div class="grid">
+   <div class="card"><h3>Саппорт: доля чатов по темам</h3><div class="sub">${C==='ALL'?'1,04 млн чатов':n0(all)+' чатов'} · 25.08–25.11.2026 · ${CF[C]}</div>
+    ${bars(cats.map(x=>({l:x[1],v:sh(x[0])[2],n:n0(sh(x[0])[0]),c:x[2]})).sort((a,b)=>b.v-a.v))}
+    <div class="sub" style="margin-top:12px">VIP: просит бонус, связь с менеджером, закрытие аккаунта</div>
+    ${src(SRC_M('Доля чатов категории')+`; знаменатель — ${n0(all)} чатов. Чат с несколькими категориями считается в каждой, сумма по всем темам больше 100%.`)}</div>
+  </div>`;
+},
+tracking(){
+  const d=sh('Депозит'),w=sh('Вывод'),r=sh('Повторное обращение по заявке (просит статус заявки)');
+  return `<h2>Трекинг статусов транзакций</h2>
+  <p class="lead">Чаще всего VIP пишут, чтобы узнать, где их деньги: депозит не дошёл, вывод ждёт обработки, статус заявки непонятен.</p>
+  <div class="kpis">
+   ${kpi(p(d[2]),'чатов — о депозите',n0(d[0])+' из '+n0(d[1])+' · '+CF[C],'blue')}
+   ${kpi(p(w[2]),'чатов — о выводе',n0(w[0])+' из '+n0(w[1])+' · '+CF[C],'blue2')}
+   ${kpi(p(r[2]),'чатов — повторное обращение: игрок просит статус заявки',n0(r[0])+' из '+n0(r[1])+' · '+CF[C],'green')}
+  </div>
+  <div class="grid">
+   <div class="card"><h3>Депозит по странам</h3><div class="sub">Доля чатов категории «Депозит»</div>${byCountry('Депозит','blue')}${src(SRC_M('Доля чатов категории','ALL').replace('страна = Все страны','все страны и по каждой'))}</div>
+   <div class="card"><h3>Вывод по странам</h3><div class="sub">Доля чатов категории «Вывод»</div>${byCountry('Вывод','blue2')}${src(SRC_M('Доля чатов категории','ALL').replace('страна = Все страны','все страны и по каждой'))}</div>
+   <div class="card"><h3>Что внутри: депозит</h3><div class="sub">Доля чатов категории с подкатегорией · ${CF[C]}</div>${inside('Депозит','blue')}</div>
+   <div class="card"><h3>Что внутри: вывод</h3><div class="sub">Доля чатов категории с подкатегорией · ${CF[C]}</div>${inside('Вывод','blue2')}</div>
+   <div class="card"><h3>Повторное обращение по заявке</h3><div class="sub">Отдельная категория: игрок просит статус заявки, доля всех чатов</div>${bars(CT.map(c=>({l:CF[c],v:sh('Повторное обращение по заявке (просит статус заявки)',c)[2],n:n0(sh('Повторное обращение по заявке (просит статус заявки)',c)[0]),c:c==='ALL'?'green':'blue',hl:c===C,dim:C!=='ALL'&&c!==C&&c!=='ALL'})))}${src('Источник: лист «Метрики», «Доля чатов категории», категория «Повторное обращение по заявке (просит статус заявки)»; Группа 1, VIP; 25.08–25.11.2026')}</div>
+  </div>`;
+},
+bonuses(){
+  const b=sh('Бонусы и Акции'),cb=ch('Бонусы и Акции'),ca=ch('Все категории');
+  return `<h2>Прозрачные правила кэшбэка и бонусов</h2>
+  <p class="lead">Каждый десятый VIP-чат — о бонусах; после такого чата игрок уходит в паузу чаще, чем в среднем.</p>
+  <div class="kpis">
+   ${kpi(p(b[2]),'чатов — «Бонусы и Акции»',n0(b[0])+' из '+n0(b[1])+' · '+CF[C],'yellow')}
+   ${kpi(p(cb[2]),'чатов о бонусах заканчиваются паузой: 14 дней без депозитов и ставок','все категории — '+p(ca[2])+' · '+CF[C],'green')}
+  </div>
+  <div class="grid">
+   <div class="card"><h3>«Бонусы и Акции» по странам</h3><div class="sub">Доля чатов категории</div>${byCountry('Бонусы и Акции','yellow')}${src(SRC_M('Доля чатов категории','ALL').replace('страна = Все страны','все страны и по каждой'))}</div>
+   <div class="card"><h3>Что внутри темы</h3><div class="sub">Доля чатов категории с подкатегорией · ${CF[C]}</div>${inside('Бонусы и Акции','yellow')}</div>
+   <div class="card"><h3>Уход в паузу после чата</h3><div class="sub">Доля чатов без депозитов и ставок 14 дней после обращения: «Бонусы и Акции» против всех категорий</div>
+    ${bars([{l:'Бонусы и Акции',v:cb[2],n:n0(cb[0])+' из '+n0(cb[1]),c:'yellow'},{l:'Все категории',v:ca[2],n:n0(ca[0])+' из '+n0(ca[1]),c:'grey'}])}
+    <div class="pair">${churnPair('Бонусы и Акции','yellow')}</div>
+    ${src(SRC_M('Отток: доля чатов без депозитов и ставок 14 дней после обращения')+'; только чаты до 15.11.2026.')}</div>
+  </div>`;
+},
+vip(){
+  const v=sh('VIP'),cv=ch('VIP'),ca=ch('Все категории'),x=cv[2]/ca[2];
+  return `<h2>Прозрачные условия VIP-сервиса</h2>
+  <p class="lead">VIP-чаты — про бонусы, менеджера и закрытие аккаунта. После них игрок уходит в паузу заметно чаще, чем после любого другого чата.</p>
+  <div class="callout"><div class="big">×${x.toFixed(1).replace('.',',')}</div><p>После VIP-чата 14 дней без депозитов и ставок — <b>${p(cv[2])}</b> против <b>${p(ca[2])}</b> по всем категориям (${CF[C]}).</p></div>
+  <div class="kpis">
+   ${kpi(p(v[2]),'чатов — категория VIP, '+D.vipRank[C]+'-е место по объёму',n0(v[0])+' из '+n0(v[1])+' · '+CF[C],'purple')}
+  </div>
+  <div class="grid">
+   <div class="card"><h3>Уход в паузу: VIP против всех категорий</h3><div class="sub">Доля чатов без депозитов и ставок 14 дней после обращения</div>
+    ${bars([{l:'VIP',v:cv[2],n:n0(cv[0])+' из '+n0(cv[1]),c:'purple'},{l:'Все категории',v:ca[2],n:n0(ca[0])+' из '+n0(ca[1]),c:'grey'}])}
+    <div class="pair">${churnPair('VIP','purple')}</div>
+    ${src(SRC_M('Отток: доля чатов без депозитов и ставок 14 дней после обращения')+'; только чаты до 15.11.2026.')}</div>
+   <div class="card"><h3>Что внутри темы</h3><div class="sub">Доля чатов категории с подкатегорией · ${CF[C]}</div>${inside('VIP','purple')}</div>
+   <div class="card"><h3>Категория VIP по странам</h3><div class="sub">Доля чатов категории</div>${byCountry('VIP','purple')}${src(SRC_M('Доля чатов категории','ALL').replace('страна = Все страны','все страны и по каждой')+'. Место по объёму — среди всех категорий листа.')}</div>
+  </div>`;
+}};
+
+const app=document.getElementById('app'),cty=document.getElementById('cty');
+function render(){
+  cty.innerHTML=CT.map(c=>`<button data-c="${c}" aria-pressed="${c===C}">${CN[c]}</button>`).join('');
+  document.querySelectorAll('nav.tabs a').forEach(a=>a.toggleAttribute('aria-current',false)||a.dataset.t===T&&a.setAttribute('aria-current','page'));
+  app.innerHTML=`<section class="tab">${R[T]()}</section>`;
+}
+function fromHash(){const h=location.hash.slice(1);T=TABS.includes(h)?h:'top';render()}
+cty.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;C=b.dataset.c;try{localStorage.setItem('vipdash-c',C)}catch(_){}render()});
+document.querySelector('nav.tabs').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();if(location.hash!=='#'+a.dataset.t){location.hash=a.dataset.t}else fromHash();window.scrollTo(0,0)});
+addEventListener('hashchange',fromHash);
+fromHash();
+}
+</script>
+</body>
+</html>
